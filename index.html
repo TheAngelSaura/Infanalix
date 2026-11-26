@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Infanalix</title>
+<meta name="description" content="Infanalix, juego RPG en pixel art. Juega en PC o en el celular y guarda tus partidas con tu cuenta de Google.">
+<link rel="stylesheet" href="estilo.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-192.png">
+<meta name="theme-color" content="#07040f">
+</head>
+<body>
+<div class="caja">
+  <header>
+    <div class="logo">INFANALIX</div>
+  </header>
+  <main>
+    <img class="espia" src="poshio_espia.png" alt="Un Poshio que espía y guiña un ojo" width="95" height="60">
+    <h1>Bienvenido</h1>
+    <p>Infanalix es un juego de rol en pixel art que te pone en cuatro situaciones; cada una representa y muestra una faceta, una cara de una misma moneda: la falta de Xio, el poder de este mundo, que tras la ausencia de la diosa Frora ha llevado a primordiales, elementales y criaturas a la mortalidad.</p>
+    <div class="jugar">
+      <a href="Infanalix_PC.html">JUGAR EN PC</a>
+      <a href="Infanalix_Movil.html">JUGAR EN MÓVIL</a>
+    </div>
+    <div class="jugar" id="instalarCaja" hidden><a href="#" id="instalar">INSTALAR LA APP<small>Ícono en tu pantalla de inicio, sin barra del navegador</small></a></div>
+    <h2>Instálalo como app</h2>
+    <p>En el celular, abre esta página en Chrome y toca <b>Instalar la app</b> (o en el menú ⋮, <b>Agregar a la pantalla principal</b>). Así Infanalix abre como una app, a pantalla completa, y se puede jugar sin internet. En iPhone: botón Compartir → <b>Agregar a inicio</b>.</p>
+    <h2 class="partidas">Partidas</h2>
+    <p>Si quieres, puedes iniciar sesión con tu cuenta de Google para guardar tus partidas y seguir jugando desde cualquier dispositivo. También puedes jugar sin cuenta, con lo guardado en el navegador.</p>
+    <p>Más información en la <a href="privacidad.html">Política de privacidad</a> y en las <a href="terminos.html">Condiciones de servicio</a>.</p>
+  </main>
+</div>
+<script>
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+let pedido=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();pedido=e;document.getElementById("instalarCaja").hidden=false});
+document.getElementById("instalar").addEventListener("click",async e=>{e.preventDefault();if(!pedido)return;pedido.prompt();await pedido.userChoice;pedido=null;document.getElementById("instalarCaja").hidden=true});
+</script>
+</body>
+</html>
